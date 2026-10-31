@@ -1,0 +1,137 @@
+<%- include('../partials/head', { 
+  title: company.name + ' | SIMHA Group Corporate Profile', 
+  description: company.description 
+}) %>
+
+<%- include('../partials/topbar') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/drawer') %>
+
+<main id="main">
+  <!-- PAGE HEADER -->
+  <section class="section-white" style="padding: 5.5rem 0 3.5rem; border-bottom: 1px solid var(--corp-border);">
+    <div class="container">
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--corp-text-muted); margin-bottom: 1rem;">
+        <a href="/" style="color: var(--corp-text-muted);">Home</a> &bull; 
+        <a href="/establishments" style="color: var(--corp-text-muted);">Global Portfolio</a> &bull; 
+        <span style="color: var(--corp-navy-primary); font-weight: 600;"><%= company.name %></span>
+      </div>
+      <span class="eyebrow"><%= company.region %> &bull; <%= company.segment %></span>
+      <h1 style="margin-bottom: 0.8rem; color: var(--corp-navy-primary);"><%= company.name %></h1>
+      <p class="lead" style="margin: 0;">
+        <%= company.role %> &bull; <%= company.city %>, <%= company.country %>
+      </p>
+    </div>
+  </section>
+
+  <!-- COMPANY DETAIL BODY -->
+  <section class="section section-warm">
+    <div class="container">
+      <div class="valuation-banner-grid" style="align-items: flex-start; gap: 4rem;">
+        <!-- Left: Overview & Mandate -->
+        <div>
+          <span class="eyebrow" style="color: var(--corp-text-muted);">Corporate Mandate</span>
+          <h2 style="font-size: 2rem; color: var(--corp-navy-primary); margin: 0.25rem 0 1.25rem;">
+            Operational Overview &amp; Responsibilities
+          </h2>
+          <p style="font-size: 1.05rem; color: var(--corp-text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+            <%= company.description %>
+          </p>
+
+          <div style="margin-bottom: 2rem;">
+            <div style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--corp-navy-primary); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">
+              Strategic Scope:
+            </div>
+            <p style="font-size: 0.95rem; color: var(--corp-text-secondary); line-height: 1.7; font-weight: 600;">
+              <%= company.scope %>
+            </p>
+          </div>
+
+          <div style="margin-bottom: 2.5rem;">
+            <div style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--corp-navy-primary); font-weight: 700; margin-bottom: 0.75rem; text-transform: uppercase;">
+              Verified Key Activities:
+            </div>
+            <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.92rem; color: var(--corp-text-secondary);">
+              <% company.keyActivities.forEach(function(act) { %>
+                <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                  <span style="color: var(--status-up); font-weight: bold;">&check;</span>
+                  <span><%= act %></span>
+                </li>
+              <% }); %>
+            </ul>
+          </div>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="/contact?subject=<%= encodeURIComponent('Direct Inquiry for ' + company.name) %>" class="btn btn-primary">
+              <span>Initiate Direct Inquiry</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+            <a href="/establishments" class="btn btn-secondary">
+              <span>&larr; Back to Establishments (21)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Statutory Box -->
+        <div>
+          <div style="background: #ffffff; border: 1px solid var(--corp-border); padding: 2.25rem; border-radius: 4px;">
+            <h3 style="margin: 0 0 1rem; color: var(--corp-navy-primary); font-size: 1.25rem; font-weight: 600;">
+              Statutory Details
+            </h3>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <td>Legal Name</td>
+                  <td><%= company.name %></td>
+                </tr>
+                <tr>
+                  <td>Jurisdiction</td>
+                  <td><%= company.city %>, <%= company.country %></td>
+                </tr>
+                <tr>
+                  <td>Operating Region</td>
+                  <td><%= company.region %></td>
+                </tr>
+                <tr>
+                  <td>Industry Segment</td>
+                  <td><%= company.segment %></td>
+                </tr>
+                <tr>
+                  <td>Coordinating HQ</td>
+                  <td>Dubai, United Arab Emirates</td>
+                </tr>
+                <tr>
+                  <td>Governance</td>
+                  <td>OECD &bull; ICGLR &bull; ISO 9001</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--corp-border);">
+              <a href="https://wa.me/971585689509?text=<%= encodeURIComponent('Inquiry regarding ' + company.name) %>" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center;">
+                <span>WhatsApp Dealing Desk</span>
+              </a>
+            </div>
+          </div>
+
+          <% if (relatedCompanies && relatedCompanies.length > 0) { %>
+            <div style="margin-top: 2rem; padding: 1.75rem; background: #ffffff; border: 1px solid var(--corp-border); border-radius: 4px;">
+              <div style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--corp-text-muted); margin-bottom: 0.75rem; text-transform: uppercase;">
+                Other Entities in <%= company.region %>:
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem;">
+                <% relatedCompanies.forEach(function(rel) { %>
+                  <a href="/establishments/<%= rel.slug %>" style="color: var(--corp-navy-primary); font-weight: 600;">
+                    <%= rel.name %> &rarr;
+                  </a>
+                <% }); %>
+              </div>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

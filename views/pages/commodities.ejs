@@ -1,0 +1,98 @@
+<%- include('../partials/head', { 
+  title: 'Physical Commodities, Technical Assays & Specifications', 
+  description: 'Verified laboratory parameters, chemical assays, origins, and commercial Incoterms across Simha Global’s physical portfolio. Zero raw commodity prices published.' 
+}) %>
+
+<%- include('../partials/topbar') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/drawer') %>
+
+<main id="main">
+  <!-- PAGE HEADER -->
+  <section class="section-white" style="padding: 5.5rem 0 3.5rem; border-bottom: 1px solid var(--corp-border);">
+    <div class="container">
+      <div style="max-width: 820px;">
+        <span class="eyebrow">Physical Commodities &bull; Laboratory Assays</span>
+        <h1 style="margin-bottom: 1.2rem; color: var(--corp-navy-primary);">
+          Technical Assays &amp; Specifications
+        </h1>
+        <p class="lead" style="margin: 0;">
+          Strict chemical and physical parameters certified by SGS, Bureau Veritas, and Alex Stewart. Commercial pricing is structured on formal Soft Corporate Offers (SCO) upon RFQ verification.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMODITIES LISTING -->
+  <section class="section section-warm">
+    <div class="container">
+      <!-- Clean Category Filter -->
+      <div class="filter-clean-bar" style="border-top: none; padding-top: 0;">
+        <span style="font-size: 0.82rem; font-family: var(--font-mono); color: var(--corp-text-muted);">FILTER CATEGORY:</span>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button class="filter-tab btn btn-secondary btn-sm active" data-filter="all" type="button">All (<%= commodities.length %>)</button>
+          <button class="filter-tab btn btn-outline btn-sm" data-filter="Metals &amp; Minerals" type="button">Metals &amp; Minerals</button>
+          <button class="filter-tab btn btn-outline btn-sm" data-filter="Agriculture" type="button">Agriculture</button>
+          <button class="filter-tab btn btn-outline btn-sm" data-filter="Oil &amp; Gas" type="button">Oil &amp; Gas</button>
+          <button class="filter-tab btn btn-outline btn-sm" data-filter="Technology" type="button">Technology</button>
+        </div>
+      </div>
+
+      <!-- SPACIOUS PRODUCT ROWS -->
+      <div style="border-top: 1px solid var(--corp-border);">
+        <% commodities.forEach(function(item) { %>
+          <div class="home-product-row" data-category="<%= item.category %>">
+            <div>
+              <h2 style="font-size: 1.35rem; margin: 0 0 4px; color: var(--corp-navy-primary); font-family: var(--font-display);">
+                <%= item.title %>
+              </h2>
+              <div style="font-size: 0.8rem; color: var(--corp-text-muted); font-family: var(--font-mono); text-transform: uppercase;">
+                <%= item.badge %> &bull; <%= item.origin %>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 0.72rem; color: var(--corp-text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-mono);">
+                <%= item.specs[0].label %>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.95rem; font-weight: 600; color: var(--corp-text-primary);">
+                <%= item.specs[0].value %>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 0.72rem; color: var(--corp-text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-mono);">
+                <%= item.specs[4] ? item.specs[4].label : 'Standard Incoterms' %>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.95rem; font-weight: 600; color: var(--corp-text-primary);">
+                <%= item.specs[4] ? item.specs[4].value : 'FOB / CIF Global' %>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+              <button class="btn btn-secondary btn-sm" onclick="openCommodityModal('<%= item.slug %>')" type="button">
+                Specifications
+              </button>
+              <a class="btn btn-primary btn-sm" href="/contact?subject=<%= encodeURIComponent(item.rfqSubject) %>&sector=<%= encodeURIComponent(item.category) %>">
+                Request Allocation
+              </a>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+
+      <!-- PRICING POLICY DISCLOSURE (REFINERY STYLE) -->
+      <div style="margin-top: 4rem; padding: 2.5rem; background: #ffffff; border: 1px solid var(--corp-border); border-radius: 4px;">
+        <span class="eyebrow">Institutional Pricing Governance</span>
+        <h3 style="margin-bottom: 0.75rem; color: var(--corp-navy-primary);">
+          Commercial Quotation &amp; Soft Corporate Offers (SCO)
+        </h3>
+        <p style="font-size: 0.92rem; color: var(--corp-text-secondary); line-height: 1.75; margin: 0; max-width: 900px;">
+          Simha Global does not publish spot or terminal prices on public web interfaces to protect institutional clients from speculative front-running. Official commercial pricing formulas (pegged to LME, Platts, or CBOT benchmarks with contracted discounts or premiums) are issued via formal Soft Corporate Offers (SCO) exclusively to verified sovereign entities, licensed processors, and accredited corporate buyers upon receipt of an official Request for Quotation (RFQ) or Letter of Intent (LOI).
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

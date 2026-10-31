@@ -1,0 +1,80 @@
+<%- include('../partials/head', { 
+  title: article.title + ' | Market Intelligence', 
+  description: article.summary 
+}) %>
+
+<%- include('../partials/topbar') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/drawer') %>
+
+<main id="main">
+  <!-- PAGE HEADER -->
+  <section class="section-white" style="padding: 5.5rem 0 3.5rem; border-bottom: 1px solid var(--corp-border);">
+    <div class="container" style="max-width: 820px;">
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--corp-text-muted); margin-bottom: 1rem;">
+        <a href="/" style="color: var(--corp-text-muted);">Home</a> &bull; 
+        <a href="/insights" style="color: var(--corp-text-muted);">Market Intelligence</a> &bull; 
+        <span style="color: var(--corp-navy-primary); font-weight: 600;"><%- article.category %></span>
+      </div>
+      <span class="eyebrow"><%- article.category %></span>
+      <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--corp-navy-primary); line-height: 1.2;">
+        <%= article.title %>
+      </h1>
+      <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--corp-text-muted);">
+        Published <%= article.date %> &bull; <%= article.author %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLE CONTENT -->
+  <section class="section section-warm">
+    <div class="container" style="max-width: 820px;">
+      <!-- Lead Summary -->
+      <div style="margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--corp-border);">
+        <p class="lead" style="color: var(--corp-navy-primary); font-weight: 500; line-height: 1.8; margin: 0;">
+          <%= article.summary %>
+        </p>
+      </div>
+
+      <!-- Rich Body -->
+      <div style="font-size: 1.05rem; line-height: 1.85; color: var(--corp-text-secondary); margin-bottom: 4rem;">
+        <%- article.body %>
+      </div>
+
+      <!-- Attribution & Inquiry -->
+      <div style="background: #ffffff; border: 1px solid var(--corp-border); padding: 2rem; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+        <div>
+          <div style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--corp-text-muted);">RESEARCH COMMITTEE ATTRIBUTION</div>
+          <div style="font-family: var(--font-display); font-size: 1.25rem; color: var(--corp-navy-primary); font-weight: 700;"><%= article.author %></div>
+          <div style="font-size: 0.82rem; color: var(--corp-text-muted);">Simha Global World Headquarters &bull; Dubai, UAE</div>
+        </div>
+        <div>
+          <a href="/contact?subject=<%= encodeURIComponent('Discussion regarding ' + article.title) %>" class="btn btn-primary btn-sm">
+            <span>Inquire on this Research</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Related Insights -->
+      <% if (otherInsights && otherInsights.length > 0) { %>
+        <div style="margin-top: 4rem; border-top: 1px solid var(--corp-border); padding-top: 3rem;">
+          <span class="eyebrow">Related Analysis</span>
+          <h3 style="margin-bottom: 1.5rem; color: var(--corp-navy-primary);">Further Market Perspectives</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            <% otherInsights.forEach(function(oth) { %>
+              <div style="border-top: 2px solid var(--corp-navy-primary); padding-top: 1.25rem;">
+                <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--corp-gold); font-weight: 600; margin-bottom: 0.35rem;"><%- oth.category %></div>
+                <h4 style="font-size: 1.15rem; color: var(--corp-navy-primary); margin-bottom: 0.5rem; line-height: 1.35;">
+                  <a href="/insights/<%= oth.slug %>" style="color: inherit;"><%= oth.title %></a>
+                </h4>
+                <a href="/insights/<%= oth.slug %>" style="font-size: 0.82rem; font-weight: 600; color: var(--corp-navy-primary);">Read Analysis &rarr;</a>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

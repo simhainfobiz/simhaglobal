@@ -1,0 +1,87 @@
+<%- include('../partials/head', { 
+  title: 'Executive Leadership Board & International Directorate', 
+  description: 'Executive leadership, founders, and regional managing directors of Simha Global directing multinational operations across 27+ countries.' 
+}) %>
+
+<%- include('../partials/topbar') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/drawer') %>
+
+<main id="main">
+  <!-- PAGE HEADER -->
+  <section class="section-white" style="padding: 5.5rem 0 3.5rem; border-bottom: 1px solid var(--corp-border);">
+    <div class="container">
+      <div style="max-width: 820px;">
+        <span class="eyebrow">Executive Governance</span>
+        <h1 style="margin-bottom: 1.2rem; color: var(--corp-navy-primary);">
+          Executive Board &amp; Managing Directors
+        </h1>
+        <p class="lead" style="margin: 0;">
+          Commodity merchants, mining engineers, trade finance specialists, and corporate jurists stewarding long-term value across global trade corridors.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDERS -->
+  <section class="section section-warm">
+    <div class="container">
+      <div style="margin-bottom: 3rem;">
+        <span class="eyebrow">Executive Directorate</span>
+        <h2>Group Founders</h2>
+        <p class="lead" style="max-width: 640px;">
+          Directing master corporate strategy, sovereign relationships, capital allocation, and statutory governance from Dubai World Headquarters.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 3rem; margin-bottom: 5rem;">
+        <% founders.forEach(function(f) { %>
+          <div style="border-top: 2px solid var(--corp-navy-primary); padding-top: 1.5rem;">
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--corp-gold); font-weight: 600; margin-bottom: 0.35rem;">
+              <%= f.tag %>
+            </div>
+            <h3 style="font-size: 1.85rem; color: var(--corp-navy-primary); margin-bottom: 0.25rem;">
+              <%= f.name %>
+            </h3>
+            <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--corp-text-muted); margin-bottom: 1.25rem;">
+              <%= f.role %>
+            </div>
+            <p style="font-size: 0.95rem; color: var(--corp-text-secondary); line-height: 1.8;">
+              <%= f.bio %>
+            </p>
+          </div>
+        <% }); %>
+      </div>
+
+      <!-- REGIONAL DIRECTORS -->
+      <div style="margin-bottom: 3rem; border-top: 1px solid var(--corp-border); padding-top: 3.5rem;">
+        <span class="eyebrow">Regional Directorate</span>
+        <h2>International Managing Directors</h2>
+        <p class="lead" style="max-width: 640px;">
+          Resident executive officers stewarding regional concessions, sovereign alignment, and operational execution across key economic theaters.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem;">
+        <% directors.forEach(function(d) { %>
+          <div style="border-top: 2px solid var(--corp-navy-primary); padding-top: 1.4rem;">
+            <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--corp-gold); font-weight: 600; margin-bottom: 0.35rem; text-transform: uppercase;">
+              <%- d.region %>
+            </div>
+            <h3 style="font-size: 1.35rem; color: var(--corp-navy-primary); margin-bottom: 0.2rem;">
+              <%= d.name %>
+            </h3>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--corp-text-muted); margin-bottom: 0.85rem;">
+              <%= d.role %>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--corp-text-secondary); line-height: 1.7;">
+              <%= d.bio %>
+            </p>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,30 @@
+{
+  "name": "simha-global-web",
+  "version": "2.0.0",
+  "description": "Simha Global - Multipage Enterprise Corporate Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "simha-global",
+    "international-trade",
+    "commodities",
+    "metals",
+    "agriculture",
+    "trade-finance",
+    "dubai"
+  ],
+  "author": "Simha Global",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "validator": "^13.12.0"
+  }
+}

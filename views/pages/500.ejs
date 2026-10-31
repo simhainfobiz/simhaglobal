@@ -1,0 +1,33 @@
+<%- include('../partials/head', { 
+  title: '500 - Internal Service Interruption', 
+  description: 'An internal server exception occurred on the Simha Global enterprise portal.' 
+}) %>
+
+<%- include('../partials/topbar') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/drawer') %>
+
+<main id="main">
+  <section class="section" style="padding: 6rem 0; min-height: 60vh; display:flex; align-items:center;">
+    <div class="container text-center" style="max-width: 640px;">
+      <div class="font-mono" style="font-size: 5rem; font-weight: 800; color: #b91c1c; line-height: 1; margin-bottom: 1rem;">
+        500
+      </div>
+      <h1 class="page-title" style="font-size: 2.2rem; margin-bottom: 1rem;">Service Processing Interruption</h1>
+      <p style="font-size: 1rem; color: var(--corp-text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+        An unexpected error occurred while processing your request. The Dubai Systems Operations Center has been notified.
+      </p>
+      <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+        <a href="/" class="btn btn-primary">
+          <span>Return to Homepage</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </a>
+        <a href="/contact" class="btn btn-secondary">
+          <span>Contact Dealing Desk Direct</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

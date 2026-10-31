@@ -1,0 +1,104 @@
+<%- include('../partials/head', { 
+  title: 'SIMHA Global Portfolio | 21 Operating Entities', 
+  description: 'Verified portfolio of all 21 official legal operating companies of the SIMHA Group across 6 global regions coordinated from Dubai headquarters.' 
+}) %>
+
+<%- include('../partials/topbar') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/drawer') %>
+
+<main id="main">
+  <!-- PAGE HEADER -->
+  <section class="section-white" style="padding: 5.5rem 0 3.5rem; border-bottom: 1px solid var(--corp-border);">
+    <div class="container">
+      <div style="max-width: 820px;">
+        <span class="eyebrow">Corporate Portfolio &bull; Global Holdings</span>
+        <h1 style="margin-bottom: 1.2rem; color: var(--corp-navy-primary);">
+          The SIMHA Portfolio
+        </h1>
+        <p class="lead" style="margin: 0;">
+          Twenty-one verified corporate holding and operating entities spanning 6 global regions and 27+ countries, coordinated from Dubai World Headquarters.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH & PORTFOLIO LISTING -->
+  <section class="section section-warm">
+    <div class="container">
+      <!-- Clean Minimal Filter Controls -->
+      <div class="filter-clean-bar">
+        <input type="text" id="dirSearchInput" placeholder="Search company name, city, country, or sector..." class="filter-clean-input">
+        
+        <select id="dirRegionSelect" class="filter-clean-select">
+          <option value="">All Regions (6)</option>
+          <% regions.forEach(function(r) { %>
+            <option value="<%= r %>"><%= r %></option>
+          <% }); %>
+        </select>
+
+        <select id="dirSegmentSelect" class="filter-clean-select">
+          <option value="">All Business Segments (7)</option>
+          <% segments.forEach(function(s) { %>
+            <option value="<%= s %>"><%= s %></option>
+          <% }); %>
+        </select>
+
+        <button id="dirResetBtn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <span id="dirCountLabel" style="font-size: 0.82rem; font-family: var(--font-mono); color: var(--corp-text-muted);">
+          Displaying <%= companies.length %> verified SIMHA portfolio companies
+        </span>
+        <span style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--corp-gold);">
+          OECD &bull; ICGLR &bull; ISO 9001
+        </span>
+      </div>
+
+      <!-- SPACIOUS EDITORIAL ROWS (ZERO CLUTTER) -->
+      <div id="companiesContainer">
+        <% companies.forEach(function(comp) { %>
+          <div class="directory-clean-row company-card" data-region="<%= comp.region %>" data-segment="<%= comp.segment %>">
+            <div>
+              <h2 style="font-size: 1.35rem; color: var(--corp-navy-primary); margin: 0 0 0.35rem; line-height: 1.25;">
+                <a href="/establishments/<%= comp.slug %>" style="color: inherit;">
+                  <%= comp.name %>
+                </a>
+              </h2>
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--corp-gold); font-weight: 600; margin-bottom: 0.25rem;">
+                <%= comp.city %>, <%= comp.country %>
+              </div>
+              <div style="font-size: 0.76rem; color: var(--corp-text-muted); font-family: var(--font-mono); text-transform: uppercase;">
+                <%= comp.region %> &bull; <%= comp.segment %>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 0.95rem; font-weight: 600; color: var(--corp-navy-primary); margin-bottom: 0.45rem;">
+                <%= comp.role %>
+              </div>
+              <p style="font-size: 0.92rem; color: var(--corp-text-secondary); line-height: 1.7; margin-bottom: 0.75rem;">
+                <%= comp.description %>
+              </p>
+              <div style="font-size: 0.84rem; color: var(--corp-text-muted); line-height: 1.6;">
+                <strong>Key Focus:</strong> <%= comp.keyActivities.slice(0, 2).join(' &bull; ') %>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-end;">
+              <a href="/establishments/<%= comp.slug %>" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center;">
+                Profile &rarr;
+              </a>
+              <a href="/contact?subject=<%= encodeURIComponent('Inquiry regarding ' + comp.name) %>" class="btn btn-outline btn-sm" style="width: 100%; justify-content: center; font-size: 0.78rem;">
+                Inquire
+              </a>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

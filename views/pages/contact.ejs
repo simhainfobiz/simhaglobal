@@ -1,0 +1,159 @@
+<%- include('../partials/head', { 
+  title: 'Institutional RFQ & Inquiries Desk', 
+  description: 'Submit an institutional Request for Quotation (RFQ), allocation request, or joint venture proposal directly to the Simha Global Dubai Trading Desk.' 
+}) %>
+
+<%- include('../partials/topbar') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/drawer') %>
+
+<main id="main">
+  <!-- PAGE HEADER -->
+  <section class="section-white" style="padding: 5.5rem 0 3.5rem; border-bottom: 1px solid var(--corp-border);">
+    <div class="container">
+      <div style="max-width: 820px;">
+        <span class="eyebrow">Institutional Inquiries &bull; Dealing Desk</span>
+        <h1 style="margin-bottom: 1.2rem; color: var(--corp-navy-primary);">
+          Direct Trading Desk Access
+        </h1>
+        <p class="lead" style="margin: 0;">
+          Connect directly with our Dubai Central Dealing Desk to request Soft Corporate Offers (SCO), independent laboratory assays, or discuss bilateral offtake allocations under ICC Incoterms 2020 rules.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM & CONTACT DETAILS (SIMHA REFINERY PATTERN) -->
+  <section class="section section-warm">
+    <div class="container">
+      <div class="contact-clean-grid">
+        <!-- Left: Clean Form -->
+        <div style="background: #ffffff; border: 1px solid var(--corp-border); padding: 2.75rem 2.25rem; border-radius: 4px;">
+          <h2 style="font-size: 1.6rem; color: var(--corp-navy-primary); margin-bottom: 0.4rem;">
+            Transmit Institutional RFQ
+          </h2>
+          <p style="font-size: 0.88rem; color: var(--corp-text-secondary); margin-bottom: 2rem;">
+            All communications are encrypted and logged directly with the Dubai Dealing Desk.
+          </p>
+
+          <form id="inquiryForm" novalidate>
+            <!-- Anti-Bot Honeypot -->
+            <div style="display: none;" aria-hidden="true">
+              <label for="inquiryHpField">Leave blank</label>
+              <input type="text" id="inquiryHpField" name="hp" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-two-col">
+              <div class="form-group">
+                <label for="inquiryName">FULL NAME *</label>
+                <input type="text" id="inquiryName" name="name" required placeholder="e.g. Marcus Sterling">
+              </div>
+
+              <div class="form-group">
+                <label for="inquiryEmail">OFFICIAL CORPORATE EMAIL *</label>
+                <input type="email" id="inquiryEmail" name="email" required placeholder="name@corporation.com">
+              </div>
+            </div>
+
+            <div class="form-two-col">
+              <div class="form-group">
+                <label for="inquiryPhone">DIRECT PHONE / WHATSAPP</label>
+                <input type="tel" id="inquiryPhone" name="phone" placeholder="+971 -- --- ----">
+              </div>
+
+              <div class="form-group">
+                <label for="inquiryCompany">COMPANY / INSTITUTION *</label>
+                <input type="text" id="inquiryCompany" name="company" required placeholder="e.g. Apex Commodities S.A.">
+              </div>
+            </div>
+
+            <div class="form-two-col">
+              <div class="form-group">
+                <label for="inquiryBusinessLine">COMMODITY / SECTOR</label>
+                <select id="inquiryBusinessLine" name="businessLine">
+                  <option value="Metals & Minerals">Metals &amp; Minerals (Copper / Iron Ore)</option>
+                  <option value="Agriculture">Agriculture &amp; Grains (Soybeans / Wheat)</option>
+                  <option value="Oil & Gas">Oil, Gas &amp; Distillates (Crude / EN590)</option>
+                  <option value="Trade Finance">Trade Finance &amp; Receivables Discounting</option>
+                  <option value="Bonded Logistics">Bonded Logistics &amp; Warehousing</option>
+                  <option value="Technology">Enterprise Cloud &amp; Cyber Defense</option>
+                  <option value="Joint Venture">Equity Co-Investment &amp; Joint Venture</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="inquirySubject">INQUIRY SUBJECT</label>
+                <input type="text" id="inquirySubject" name="subject" value="<%= typeof defaultSubject !== 'undefined' ? defaultSubject : 'Institutional Inquiries & Allocation Request' %>">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inquiryMessage">SPECIFICATION / TONNAGE / INCOTERMS REQUIREMENT *</label>
+              <textarea id="inquiryMessage" name="message" required rows="5" placeholder="Specify required commodity grade, monthly metric tonnage (MT), discharge port (Incoterms 2020), and intended settlement instrument (LC, SBLC, TT)..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.9rem 1.5rem; margin-top: 0.5rem;">
+              <span>Submit Institutional RFQ</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+
+            <div id="formStatusMsg" style="display: none; margin-top: 1.25rem;"></div>
+          </form>
+        </div>
+
+        <!-- Right: Desk Coordinates -->
+        <div>
+          <div style="background: #ffffff; border: 1px solid var(--corp-border); padding: 2.25rem; border-radius: 4px; margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <span class="eyebrow" style="margin: 0;">Global Headquarters</span>
+              <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--status-up); font-weight: 700;">DESK ACTIVE</span>
+            </div>
+
+            <h3 style="font-size: 1.4rem; color: var(--corp-navy-primary); margin-bottom: 1.25rem;">
+              Dubai Central Dealing Desk
+            </h3>
+
+            <div style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.88rem; color: var(--corp-text-secondary); margin-bottom: 1.75rem;">
+              <div>
+                <strong>Physical Coordinates:</strong><br>
+                Dubai, United Arab Emirates
+              </div>
+              <div>
+                <strong>Central Desk Direct:</strong><br>
+                <a href="tel:+971585689509" style="color: var(--corp-navy-primary); font-weight: 600; font-family: var(--font-mono);">+971 58 568 9509</a>
+              </div>
+              <div>
+                <strong>Official Email:</strong><br>
+                <a href="mailto:hello@simhaglobal.com" style="color: var(--corp-navy-primary); font-weight: 600;">hello@simhaglobal.com</a>
+              </div>
+              <div>
+                <strong>Trading Hours:</strong><br>
+                <span class="font-mono" style="font-size: 0.82rem; color: var(--corp-text-muted);">Sunday – Thursday: 09:00 – 18:00 GST (+4 UTC)</span>
+              </div>
+            </div>
+
+            <a href="https://wa.me/971585689509" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center;">
+              <span>Official WhatsApp (+971 58 568 9509)</span>
+            </a>
+          </div>
+
+          <div style="background: #ffffff; border: 1px solid var(--corp-border); padding: 1.75rem; border-radius: 4px;">
+            <h4 style="font-size: 1rem; color: var(--corp-navy-primary); margin-bottom: 0.6rem;">
+              KYC / Compliance Requirements
+            </h4>
+            <table class="spec-table">
+              <tbody>
+                <tr><td>Corporate Documentation</td><td>Certificate of Incorporation</td></tr>
+                <tr><td>Authorized Signatory</td><td>Board Resolution &bull; Passport</td></tr>
+                <tr><td>Financial Verification</td><td>Bank Comfort Letter (BCL/POF)</td></tr>
+                <tr><td>Non-Circumvention</td><td>Standard ICC NCNDA</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

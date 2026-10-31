@@ -1,0 +1,176 @@
+<%- include('../partials/head', { 
+  title: 'Strategic Economic Sectors', 
+  description: 'Deep dive into Simha Global’s four foundational sectors: Metals & Minerals, Agriculture & Agri-Processing, Energy & Petrochemicals, and Enterprise IT & Cyber.' 
+}) %>
+
+<%- include('../partials/topbar') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/drawer') %>
+
+<main id="main">
+  <!-- PAGE HEADER -->
+  <section class="section-white" style="padding: 5.5rem 0 3.5rem; border-bottom: 1px solid var(--corp-border);">
+    <div class="container">
+      <div style="max-width: 820px;">
+        <span class="eyebrow">Macro Economic Infrastructure</span>
+        <h1 style="margin-bottom: 1.2rem; color: var(--corp-navy-primary);">
+          Four Strategic Pillars of Real Economy
+        </h1>
+        <p class="lead" style="margin: 0;">
+          Operating in non-negotiable physical commodity markets that drive industrialization, power generation, and global food security.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 1: METALS & MINERALS -->
+  <section class="section section-warm" id="metals">
+    <div class="container">
+      <div class="editorial-row" style="border-top: none; padding-top: 0;">
+        <div>
+          <span class="eyebrow" style="color: var(--corp-text-muted);">Sector 01 / Metallurgy</span>
+          <h2 style="font-size: 2.2rem; color: var(--corp-navy-primary); margin: 0.2rem 0 0.75rem;">
+            Metals, Minerals &amp; Refining
+          </h2>
+          <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--corp-text-muted); margin-bottom: 1.5rem;">
+            Copper Ore (20–35% Cu) &bull; Iron Ore (62% Fe) &bull; UAE Cathodes
+          </div>
+          <p style="font-size: 0.95rem; line-height: 1.75; color: var(--corp-text-secondary); margin-bottom: 1.5rem;">
+            Direct concession partnerships in the Central African Copperbelt and iron ore reserves in South Asia, coupled with the UAE hydrometallurgical refining complex producing 99.99% Grade-A copper cathodes.
+          </p>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-sm" onclick="openCommodityModal('copper-ore')" type="button">Copper Ore Specs</button>
+            <button class="btn btn-secondary btn-sm" onclick="openCommodityModal('iron-ore')" type="button">Iron Ore 62% Specs</button>
+          </div>
+        </div>
+
+        <div>
+          <table class="spec-table" style="background: #ffffff; border: 1px solid var(--corp-border); padding: 1.75rem; border-radius: 4px;">
+            <tbody>
+              <tr><td>Primary Copper Grade</td><td>20.0% – 35.0% Cu (High Grade)</td></tr>
+              <tr><td>Iron Ore Basis</td><td>62.0% Fe (Blast Furnace / DRI)</td></tr>
+              <tr><td>Refined Cathode Output</td><td>LME Grade-A (99.99% Cu)</td></tr>
+              <tr><td>Provenance Standard</td><td>OECD Due Diligence &bull; ICGLR Verified</td></tr>
+              <tr><td>Quality Inspection</td><td>SGS / Bureau Veritas Certified</td></tr>
+              <tr><td>Standard Delivery</td><td>FOB Dar es Salaam / Durban / CIF Global</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 2: AGRICULTURE -->
+  <section class="section section-white" id="agriculture">
+    <div class="container">
+      <div class="editorial-row" style="border-top: none; padding-top: 0;">
+        <div>
+          <span class="eyebrow" style="color: var(--corp-text-muted);">Sector 02 / Food Security</span>
+          <h2 style="font-size: 2.2rem; color: var(--corp-navy-primary); margin: 0.2rem 0 0.75rem;">
+            Agriculture &amp; Agri-Processing
+          </h2>
+          <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--corp-text-muted); margin-bottom: 1.5rem;">
+            Non-GMO Soybeans &bull; Milling Wheat &bull; Yellow Corn
+          </div>
+          <p style="font-size: 0.95rem; line-height: 1.75; color: var(--corp-text-secondary); margin-bottom: 1.5rem;">
+            Multi-origin agricultural procurement through structured smallholder farmer cooperatives across East Africa and India. Modern optical sorting, seed crushing, and conditioning hubs.
+          </p>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-sm" onclick="openCommodityModal('soybeans')" type="button">Soybean Specs</button>
+            <button class="btn btn-secondary btn-sm" onclick="openCommodityModal('premium-wheat')" type="button">Milling Wheat Specs</button>
+          </div>
+        </div>
+
+        <div>
+          <table class="spec-table" style="background: #ffffff; border: 1px solid var(--corp-border); padding: 1.75rem; border-radius: 4px;">
+            <tbody>
+              <tr><td>Soybean Protein Grade</td><td>36.0% Minimum Basis (Dry Basis)</td></tr>
+              <tr><td>Moisture Limit</td><td>&lt; 12.0% Max Controlled</td></tr>
+              <tr><td>Milling Wheat Protein</td><td>10.0% – 12.0% Basis &bull; 280s Hagberg FN</td></tr>
+              <tr><td>Purity Guarantee</td><td>100% Non-GMO Certified</td></tr>
+              <tr><td>Phytosanitary Protocol</td><td>Official Ministry Export Certificates</td></tr>
+              <tr><td>Primary Discharge</td><td>Middle East &bull; South Asia &bull; Europe</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 3: ENERGY -->
+  <section class="section section-warm" id="energy">
+    <div class="container">
+      <div class="editorial-row" style="border-top: none; padding-top: 0;">
+        <div>
+          <span class="eyebrow" style="color: var(--corp-text-muted);">Sector 03 / Energy</span>
+          <h2 style="font-size: 2.2rem; color: var(--corp-navy-primary); margin: 0.2rem 0 0.75rem;">
+            Oil, Gas &amp; Refined Distillates
+          </h2>
+          <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--corp-text-muted); margin-bottom: 1.5rem;">
+            Brent &bull; Murban &bull; EN590 10ppm Diesel &bull; Marine Bunkering
+          </div>
+          <p style="font-size: 0.95rem; line-height: 1.75; color: var(--corp-text-secondary); margin-bottom: 1.5rem;">
+            Handling physical energy trade flows from origin export terminals to international refineries. Executing spot and term contracts for crude parcels up to 2 million barrels, supported by marine bunkering in Fujairah and Singapore.
+          </p>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-sm" onclick="openCommodityModal('crude-oil')" type="button">Crude Oil Specs</button>
+            <button class="btn btn-secondary btn-sm" onclick="openCommodityModal('lng-refined-products')" type="button">LNG &amp; EN590 Specs</button>
+          </div>
+        </div>
+
+        <div>
+          <table class="spec-table" style="background: #ffffff; border: 1px solid var(--corp-border); padding: 1.75rem; border-radius: 4px;">
+            <tbody>
+              <tr><td>Crude Grades</td><td>Brent &bull; WTI &bull; Murban Crude Parcels</td></tr>
+              <tr><td>Diesel Standard</td><td>Ultra-Low Sulfur Diesel (EN590 10ppm)</td></tr>
+              <tr><td>Terminal Hubs</td><td>Fujairah &bull; Rotterdam &bull; Singapore</td></tr>
+              <tr><td>Vessel Cargo Sizing</td><td>500,000 to 2,000,000 Barrels</td></tr>
+              <tr><td>Inspection Protocol</td><td>SGS / Saybolt Certified Assays</td></tr>
+              <tr><td>Payment Instruments</td><td>Irrevocable Documentary Letters of Credit</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR 4: IT & CYBER -->
+  <section class="section section-white" id="technology">
+    <div class="container">
+      <div class="editorial-row" style="border-top: none; padding-top: 0;">
+        <div>
+          <span class="eyebrow" style="color: var(--corp-text-muted);">Sector 04 / Technology</span>
+          <h2 style="font-size: 2.2rem; color: var(--corp-navy-primary); margin: 0.2rem 0 0.75rem;">
+            Enterprise IT, Cyber &amp; Trade FinTech
+          </h2>
+          <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--corp-text-muted); margin-bottom: 1.5rem;">
+            Cloud Architecture &bull; 24/7 SOC &bull; Algorithmic Finance
+          </div>
+          <p style="font-size: 0.95rem; line-height: 1.75; color: var(--corp-text-secondary); margin-bottom: 1.5rem;">
+            Modern international commerce requires uncompromising digital infrastructure. Through Simha Infobiz and Simha FinTech in Poland, we deliver institutional cloud engineering, cyber protection, and custom algorithmic models that automate risk evaluation and trade documentation.
+          </p>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-sm" onclick="openCommodityModal('cloud-data-center')" type="button">Cloud Specs</button>
+            <button class="btn btn-secondary btn-sm" onclick="openCommodityModal('cybersecurity-ai-ml')" type="button">Cyber &amp; AI Specs</button>
+            <a class="btn btn-outline btn-sm" href="/contact?subject=Technology%20Consultation">Inquire Desk</a>
+          </div>
+        </div>
+
+        <div>
+          <table class="spec-table" style="background: #ffffff; border: 1px solid var(--corp-border); padding: 1.75rem; border-radius: 4px;">
+            <tbody>
+              <tr><td>Cloud Platforms</td><td>AWS &bull; Microsoft Azure &bull; Google Cloud</td></tr>
+              <tr><td>Uptime Guarantee</td><td>99.9% Uptime Backed by Service SLA</td></tr>
+              <tr><td>SOC Containment SLA</td><td>&lt; 15 Minutes Threat Response</td></tr>
+              <tr><td>Compliance Framework</td><td>ISO 27001 &bull; SOC 2 Type II &bull; GDPR</td></tr>
+              <tr><td>Trade FinTech Platform</td><td>Algorithmic Receivables Discounting (48h)</td></tr>
+              <tr><td>Telemetry Infrastructure</td><td>Live Satellite AIS Vessel Tracking</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,31 @@
+<!-- ==========================================================================
+     STICKY NAVIGATION BAR (SIMHA REFINERY MINIMAL ARCHITECTURE)
+     ========================================================================== -->
+<header class="navbar" id="navbar" role="banner">
+  <div class="container-wide nav-inner">
+    <a href="/" class="nav-brand" aria-label="Simha Global Homepage">
+      <img src="/images/simha_official_logo.png" alt="Simha Global" width="220" height="60" class="brand-emblem">
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/about" class="nav-link <%= currentPath === '/about' ? 'active' : '' %>">About</a>
+      <a href="/business" class="nav-link <%= currentPath === '/business' ? 'active' : '' %>">Business</a>
+      <a href="/sectors" class="nav-link <%= currentPath === '/sectors' ? 'active' : '' %>">Sectors</a>
+      <a href="/commodities" class="nav-link <%= currentPath === '/commodities' ? 'active' : '' %>">Trade</a>
+      <a href="/establishments" class="nav-link <%= (currentPath.startsWith('/establishments') || currentPath.startsWith('/directory')) ? 'active' : '' %>">Portfolio</a>
+      <a href="/hubs" class="nav-link <%= currentPath === '/hubs' ? 'active' : '' %>">Hubs</a>
+      <a href="/leadership" class="nav-link <%= currentPath === '/leadership' ? 'active' : '' %>">Board</a>
+      <a href="/insights" class="nav-link <%= currentPath.startsWith('/insights') ? 'active' : '' %>">Insights</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="/contact" class="btn btn-primary btn-sm">
+        <span>Contact</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+      </a>
+      <button class="mobile-toggle" id="mobileMenuToggle" aria-label="Open navigation drawer" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
